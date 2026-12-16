@@ -1,0 +1,18 @@
+name: Github Actions 
+on : push
+jobs:
+  Explore-Github-Actions:
+   runs-on: ubuntu-latest
+   steps :
+    -  name : Print the triggering event 
+       run : echo "Job triggered by ${{github.event}}"
+    -  name: Print OS of runner 
+       run : echo "OS of runner is ${{runner.os}}"
+    -  name : Print branch name 
+       run : echo "Name of branch ${{github.ref}}"
+    -  name : Check out repo code action 
+       uses : actions/checkout@v4
+    -  name : Name of repo Cloned
+       run : "Cloning the ${{github.repository}} repository"
+    -  name : List files in repo
+       run: ls ${{github.workspace}}
